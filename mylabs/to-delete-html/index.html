@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tailwind shrink-0 demo</title>
+  <!-- Tailwind CDN (สำหรับสาธิต) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 p-6">
+  <h1 class="text-2xl font-semibold mb-4">ตัวอย่างการใช้งาน <code>shrink-0</code> (Tailwind)</h1>
+
+  <p class="mb-6">ทำ container กว้างจำกัด แล้วทดสอบไอเท็มที่ <code>shrink</code> ได้ปกติ กับไอเท็มที่มี <code>shrink-0</code> (ห้ามย่อ)</p>
+
+  <!-- wrapper: ความกว้างจำกัดเพื่อบีบไอเท็ม -->
+  <div class="max-w-xl mx-auto space-y-6">
+
+    <!-- Example 1: ไม่มี shrink-0 (ไอเท็มย่อได้) -->
+    <div class="border rounded-lg p-4 bg-white shadow-sm">
+      <h2 class="font-medium mb-3">1) ปกติ — ไอเท็มจะย่อได้</h2>
+      <div class="flex items-center gap-4 border rounded p-2 overflow-hidden">
+        <!-- รูป/กล่องขนาดคงที่ -->
+        <div class="w-28 h-20 flex-shrink-0 bg-blue-200 flex items-center justify-center rounded">Box</div>
+        <!-- ข้อความยาว ๆ ที่จะบีบไอเท็มอื่นให้ย่อ -->
+        <div class="flex-1">
+          <p class="text-sm">
+            ข้อความยาว ๆ ตัวอย่างเพื่อทำให้พื้นที่ไม่พอ — element ด้านซ้าย (Box) จะ <strong>ย่อ</strong> ถ้าจำเป็นเมื่อไม่มีการตั้งค่าไม่ให้ย่อ
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example 2: ใช้ shrink-0 กับกล่อง (ห้ามย่อ) -->
+    <div class="border rounded-lg p-4 bg-white shadow-sm">
+      <h2 class="font-medium mb-3">2) ใช้ <code>shrink-0</code> — ห้ามย่อ</h2>
+      <div class="flex items-center gap-4 border rounded p-2 overflow-hidden">
+        <!-- ใช้ shrink-0 ที่กล่อง ทำให้ไม่ย่อเมื่อเนื้อหาด้านขวายาว -->
+        <div class="w-28 h-20 shrink-0 bg-green-200 flex items-center justify-center rounded">shrink-0</div>
+        <div class="flex-1">
+          <p class="text-sm">
+            ข้อความตัวอย่างยาว ๆ มาก ๆ เพื่อบีบคอนเทนต์ — กล่องด้านซ้ายจะไม่ย่อเพราะมี <code>shrink-0</code> (ไอเท็มอื่นจะถูกย่อ/ยืดแทน)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example 3: เปรียบเทียบ shrink และ shrink-0 ด้วยหลายไอเท็ม -->
+    <div class="border rounded-lg p-4 bg-white shadow-sm">
+      <h2 class="font-medium mb-3">3) เปรียบเทียบหลายไอเท็ม</h2>
+      <div class="flex gap-3 border rounded p-2 overflow-hidden">
+        <div class="w-28 h-20 bg-red-200 flex items-center justify-center rounded">default</div>
+        <div class="w-28 h-20 shrink-0 bg-indigo-200 flex items-center justify-center rounded">shrink-0</div>
+        <div class="flex-1 bg-gray-100 p-2 rounded">
+          <p class="text-sm">
+            พื้นที่จำกัด — ไอเท็มตัวแรก (default) จะย่อก่อน ไอเท็มที่มี <code>shrink-0</code> จะคงขนาดไว้เสมอ ทำให้พื้นที่ข้อความในส่วนขวาต้องถูกบีบมากขึ้น
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tip -->
+    <div class="text-sm text-gray-600">
+      <strong>หมายเหตุ:</strong> ค่าเริ่มต้นของ flex item คือ <code>flex-shrink: 1</code> (ย่อได้). การใส่ <code>shrink-0</code> จะเท่ากับ <code>flex-shrink: 0</code> — ห้ามย่อเมื่อพื้นที่ลดลง.
+    </div>
+
+  </div>
+</body>
+</html>

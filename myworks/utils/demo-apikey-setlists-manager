@@ -1,0 +1,65 @@
+# Environment Variables Template
+# Copy this file to .env.local and fill in your values
+# See docs/FIREBASE_SETUP.md for detailed setup instructions
+
+# ============================================
+# FIREBASE CONFIGURATION (REQUIRED)
+# ============================================
+# Get these values from Firebase Console > Project Settings > Your apps > Web app
+# See docs/FIREBASE_SETUP.md for step-by-step instructions
+
+NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSyA0HVOvZaI900rOmpFGzKOSLqjgJtPRXKg
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=studio-843818877-f57b3.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=studio-843818877-f57b3
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your-project-id.appspot.com
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=762168364679
+NEXT_PUBLIC_FIREBASE_APP_ID=1:762168364679:web:3f9a544f9bfcee62cbb222
+
+# Optional: Only if you enabled Google Analytics
+NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=G-XXXXXXXXXX
+
+# ============================================
+# APPLICATION SETTINGS
+# ============================================
+
+# Application URL (used in email links and redirects)
+# For development, use localhost
+# For production, use your deployed URL
+NEXT_PUBLIC_APP_URL=http://localhost:9002
+
+# ============================================
+# OPTIONAL FEATURES
+# ============================================
+
+# Gemini API Key (for AI-powered song import from PDF/images)
+# Get your API key from: https://aistudio.google.com/app/apikey
+NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key_here
+
+# Gemini Model (optional - defaults to gemini-2.5-flash)
+# Update this when new models are released
+# See available models: https://ai.google.dev/gemini-api/docs/models/gemini
+NEXT_PUBLIC_GEMINI_MODEL=gemini-2.5-flash
+
+# ============================================
+# EMAIL NOTIFICATIONS
+# ============================================
+# Email notifications are configured via Firebase Extension, not environment variables
+# See docs/EMAIL_SETUP.md for email setup instructions
+
+# ============================================
+# GOOGLE ADSENSE (OPTIONAL)
+# ============================================
+# Get your AdSense Client ID from: https://www.google.com/adsense/
+# Format: ca-pub-XXXXXXXXXXXXXXXX
+# Ads will only show for users on the free tier
+NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-0000000000000000
+
+# ============================================
+# STRIPE PAYMENTS (OPTIONAL)
+# ============================================
+# Get your Stripe Publishable Key from: https://dashboard.stripe.com/apikeys
+# Use test key (pk_test_) for development, live key (pk_live_) for production
+# The secret key is configured in Firebase Extension, not here
+# See docs/STRIPE_SETUP.md for complete setup instructions
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_your_key_here
+
